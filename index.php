@@ -7,18 +7,18 @@ function e(string $value): string
 }
 
 $vdsPlans = [
-    ['name' => '1 CPU / 1 GB RAM', 'disk' => '32 GB NVME', 'price' => '350 ₽', 'description' => 'NMS сервер, мониторинг, небольшой сайт или тестовый сервер.'],
-    ['name' => '1 CPU / 2 GB RAM', 'disk' => '32 GB NVME', 'price' => '900 ₽', 'description' => 'WordPress, Telegram-бот, веб-приложение, небольшая база.'],
-    ['name' => '2 CPU / 2 GB RAM', 'disk' => '64 GB NVME', 'price' => '1 500 ₽', 'description' => 'Корпоративный сайт, CRM, Docker с 1–2 сервисами.'],
-    ['name' => '2 CPU / 4 GB RAM', 'disk' => '64 GB NVME', 'price' => '2 000 ₽', 'description' => 'Интернет-магазин, backend API, 1С-Битрикс, MySQL.'],
-    ['name' => '4 CPU / 8 GB RAM', 'disk' => '128 GB NVME', 'price' => '3 000 ₽', 'description' => 'Нагруженные сайты, PostgreSQL, Redis, очереди.'],
-    ['name' => '6 CPU / 12 GB RAM', 'disk' => '160 GB NVME', 'price' => '4 000 ₽', 'description' => 'Интернет-магазины, CRM, backend + база данных.'],
-    ['name' => '8 CPU / 16 GB RAM', 'disk' => '256 GB NVME', 'price' => '5 000 ₽', 'description' => 'Highload backend, виртуальные АТС, биллинг.'],
-    ['name' => '8 CPU / 32 GB RAM', 'disk' => '256 GB NVME', 'price' => '7 000 ₽', 'description' => 'Базы данных, ERP, CRM, n8n, очереди.'],
-    ['name' => '8 CPU / 32 GB RAM', 'disk' => '512 GB NVME', 'price' => '10 000 ₽', 'description' => 'Тяжёлые БД, файловые сервисы, несколько проектов.'],
-    ['name' => '16 CPU / 64 GB RAM', 'disk' => '1024 GB NVME', 'price' => '20 000 ₽', 'description' => 'Highload, Kubernetes, крупные БД, аналитика.'],
-    ['name' => '24 CPU / 96 GB RAM', 'disk' => '1500 GB NVME', 'price' => '28 000 ₽', 'description' => '1 выделенный IPv4, 1 Гбит/с, 50 TB трафика.'],
-    ['name' => 'Индивидуальная конфигурация', 'disk' => 'CPU / RAM / NVME / сеть', 'price' => 'По запросу', 'description' => 'IPv4, порт и параметры сервера — по запросу.'],
+    ['ipv4' => false, 'name' => '1 CPU / 1 GB RAM', 'disk' => '32 GB NVME', 'price' => 350, 'description' => 'NMS сервер, мониторинг, небольшой сайт или тестовый сервер.'],
+    ['name' => '1 CPU / 2 GB RAM', 'disk' => '32 GB NVME', 'price' => 900, 'description' => 'WordPress, Telegram-бот, веб-приложение, небольшая база.'],
+    ['name' => '2 CPU / 2 GB RAM', 'disk' => '64 GB NVME', 'price' => 1500, 'description' => 'Корпоративный сайт, CRM, Docker с 1–2 сервисами.'],
+    ['name' => '2 CPU / 4 GB RAM', 'disk' => '64 GB NVME', 'price' => 2000, 'description' => 'Интернет-магазин, backend API, 1С-Битрикс, MySQL.'],
+    ['name' => '4 CPU / 8 GB RAM', 'disk' => '128 GB NVME', 'price' => 3000, 'description' => 'Нагруженные сайты, PostgreSQL, Redis, очереди.'],
+    ['name' => '6 CPU / 12 GB RAM', 'disk' => '160 GB NVME', 'price' => 4000, 'description' => 'Интернет-магазины, CRM, backend + база данных.'],
+    ['name' => '8 CPU / 16 GB RAM', 'disk' => '256 GB NVME', 'price' => 5000, 'description' => 'Highload backend, виртуальные АТС, биллинг.'],
+    ['name' => '8 CPU / 32 GB RAM', 'disk' => '256 GB NVME', 'price' => 7000, 'description' => 'Базы данных, ERP, CRM, n8n, очереди.'],
+    ['name' => '8 CPU / 32 GB RAM', 'disk' => '512 GB NVME', 'price' => 10000, 'description' => 'Тяжёлые БД, файловые сервисы, несколько проектов.'],
+    ['name' => '16 CPU / 64 GB RAM', 'disk' => '1024 GB NVME', 'price' => 20000, 'description' => 'Highload, Kubernetes, крупные БД, аналитика.'],
+    ['name' => '24 CPU / 96 GB RAM', 'disk' => '1500 GB NVME', 'price' => 28000, 'description' => '1 выделенный IPv4, 1 Гбит/с, 50 TB трафика.'],
+    ['name' => 'Индивидуальная конфигурация', 'disk' => 'CPU / RAM / NVME / сеть', 'price' => null, 'description' => 'IPv4, порт и параметры сервера — по запросу.'],
 ];
 
 $gpuPlans = [
@@ -27,6 +27,16 @@ $gpuPlans = [
     ['name' => 'RTX 4090 48GB', 'cpu' => 'AMD EPYC 7702', 'ram' => '128 GB RAM', 'disk' => '1024 GB NVMe', 'gpu' => '1 × RTX 4090', 'vram' => '48 GB', 'network' => '1 Гбит/с · 100 TB трафика', 'price' => '45 000 ₽', 'description' => 'Инференс LLM, ComfyUI и fine-tuning.'],
 ];
 
+function rubles(int $kopecks): string
+{
+    return number_format($kopecks / 100, $kopecks % 100 ? 2 : 0, ',', ' ') . ' ₽';
+}
+
+$moscow = new DateTimeZone('Europe/Moscow');
+$now = new DateTimeImmutable('now', $moscow);
+$end = new DateTimeImmutable('2027-02-01 00:00:00', $moscow);
+$winter = $now >= new DateTimeImmutable('2026-12-11', $moscow) && $now < $end;
+header('Cache-Control: no-cache, must-revalidate');
 $vdsCabinetUrl = 'https://lk.ikubit.ru/services/vps';
 $mainRequestUrl = 'https://ikubit.ru/contacts/';
 ?>
@@ -39,10 +49,10 @@ $mainRequestUrl = 'https://ikubit.ru/contacts/';
   <meta name="description" content="VDS/VPS и выделенные GPU-серверы с размещением в дата-центре в Ростове-на-Дону по адресу Сарьяна, 83/17.">
   <meta name="theme-color" content="#06101c">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/style.css?v=20260820">
-  <script src="/assets/app.js?v=20260820" defer></script>
+  <link rel="stylesheet" href="/assets/style.css?v=20261211">
+  <script src="/assets/app.js?v=20261211" defer></script>
 </head>
-<body>
+<body<?= $winter ? ' data-winter-end="' . $end->getTimestamp() . '"' : '' ?>>
   <div class="site-shell">
     <a class="skip-link" href="#main">К содержанию</a>
 
@@ -60,6 +70,21 @@ $mainRequestUrl = 'https://ikubit.ru/contacts/';
     </header>
 
     <main id="main">
+      <?php if ($winter): ?>
+      <section class="hero winter" id="top">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> Новый год в myvds.su</div>
+          <h1>VDS за полцены<br><em>до конца зимы</em></h1>
+          <p>Введите промокод <strong>2027</strong> при заказе сервера в Ростове-на-Дону. Скидка 50% действует на тарифы до 10&nbsp;000&nbsp;₽/мес. включительно.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#plans">Выбрать VDS <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="https://lk.ikubit.ru/register">Зарегистрироваться</a>
+          </div>
+          <p class="winter-date">Оплатите новый заказ по 31 января 2027 включительно.</p>
+        </div>
+        <img class="winter-art" src="/assets/winter-2027.webp" width="1200" height="800" alt="" fetchpriority="high">
+      </section>
+      <?php else: ?>
       <section class="hero" id="top">
         <div class="hero-pattern" aria-hidden="true"></div>
         <div class="hero-copy">
@@ -86,9 +111,10 @@ $mainRequestUrl = 'https://ikubit.ru/contacts/';
         </aside>
       </section>
 
+      <?php endif; ?>
       <section class="metrics" aria-label="Ключевые преимущества">
         <div><strong>200 Мбит/с</strong><span>безлимитный порт VDS</span></div>
-        <div><strong>1 IPv4</strong><span>входит в VDS</span></div>
+        <div><strong>IPv4</strong><span>по условиям тарифа</span></div>
         <div><strong>NVMe</strong><span>быстрые диски</span></div>
         <div><strong>24 / 7</strong><span>контроль площадки</span></div>
       </section>
@@ -105,18 +131,40 @@ $mainRequestUrl = 'https://ikubit.ru/contacts/';
           </div>
         </div>
 
+        <?php if ($winter): ?>
+        <div class="winter-offer" data-plan-group="VDS">
+          <div>
+            <h3>−50% на VDS по промокоду 2027</h3>
+            <p><a href="https://lk.ikubit.ru/register">Зарегистрируйтесь</a> или <a href="<?= e($vdsCabinetUrl) ?>">войдите в личный кабинет</a>, введите код и оплатите новый заказ по <strong>31 января 2027</strong> включительно (МСК).</p>
+            <p>Скидка на тарифы до 10&nbsp;000&nbsp;₽/мес. включительно действует по 28 февраля. С 1 марта вернётся обычная цена. Дополнительные услуги оплачиваются отдельно.</p>
+          </div>
+          <button type="button" class="winter-copy" hidden aria-label="Скопировать промокод 2027">
+            <b>2027</b><span aria-live="polite">Скопировать код</span>
+          </button>
+        </div>
+        <?php endif; ?>
         <div class="plan-grid plan-group" id="vds-plans" role="tabpanel" aria-labelledby="vds-tab" data-plan-group="VDS">
           <?php foreach ($vdsPlans as $index => $plan): ?>
-            <a class="plan-card" href="<?= e($vdsCabinetUrl) ?>" aria-label="<?= e($plan['name'] . ', ' . $plan['price'] . ' в месяц — перейти в личный кабинет') ?>">
+            <?php
+              $price = $plan['price'];
+              $discount = $winter && $price !== null && $price > 0 && $price <= 10000;
+              $regular = $price === null ? 'По запросу' : rubles($price * 100);
+              $shown = $discount ? rubles($price * 50) : $regular;
+            ?>
+            <a class="plan-card<?= $discount ? ' winter-plan' : '' ?>" href="<?= e($vdsCabinetUrl) ?>">
               <div class="plan-card-head">
                 <span class="plan-index">VDS <?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></span>
-                <?php if ($index === 3): ?><span class="plan-badge">Популярный</span><?php endif; ?>
+                <?php if ($discount): ?><span class="plan-badge">−50%</span><?php elseif ($index === 3): ?><span class="plan-badge">Популярный</span><?php endif; ?>
               </div>
               <h3><?= e($plan['name']) ?></h3>
-              <div class="price"><strong><?= e($plan['price']) ?></strong><?php if ($plan['price'] !== 'По запросу'): ?><span>/ месяц</span><?php endif; ?></div>
+              <div class="price">
+                <?php if ($discount): ?><del><?= e($regular) ?></del><?php endif; ?>
+                <strong><?= e($shown) ?></strong><?php if ($price !== null): ?><span>/ месяц</span><?php endif; ?>
+              </div>
+              <?php if ($discount): ?><small>По коду 2027 до 28 февраля включительно</small><?php endif; ?>
               <ul>
                 <li><?= e($plan['disk']) ?></li>
-                <li>1 выделенный IPv4</li>
+                <li><?= ($plan['ipv4'] ?? true) ? '1 выделенный IPv4' : 'IPv4 за отдельную плату' ?></li>
                 <li>Порт 200 Мбит/с</li>
                 <li>Размещение данных в РФ</li>
               </ul>
@@ -174,7 +222,7 @@ $mainRequestUrl = 'https://ikubit.ru/contacts/';
         <div class="advantage-grid">
           <article><span>01</span><h3>Бесперебойное питание</h3><p>Серверная нагрузка подключена к системе бесперебойного питания, а состояние электроснабжения контролируется круглосуточно.</p></article>
           <article><span>02</span><h3>Контроль климата</h3><p>Температура и работа систем охлаждения постоянно отслеживаются инженерной автоматикой.</p></article>
-          <article><span>03</span><h3>Сеть и IPv4</h3><p>VDS получают выделенный IPv4 и сетевой порт согласно выбранному тарифу.</p></article>
+          <article><span>03</span><h3>Сеть и IPv4</h3><p>Условия подключения IPv4 и скорость порта зависят от выбранного тарифа.</p></article>
           <article><span>04</span><h3>Техническая поддержка</h3><p>Инженеры сопровождают инфраструктуру и принимают обращения через чат личного кабинета.</p></article>
         </div>
       </section>
@@ -213,7 +261,7 @@ $mainRequestUrl = 'https://ikubit.ru/contacts/';
         <a href="https://ikubit.ru/offer/">Публичная оферта</a>
         <a href="https://lk.ikubit.ru">Личный кабинет</a>
       </div>
-      <small>© 2026 myvds.su · Оператор услуг ООО «ЦОД»</small>
+      <small>© <?= $now->format('Y') ?> myvds.su · Оператор услуг ООО «ЦОД»</small>
     </footer>
   </div>
 </body>
