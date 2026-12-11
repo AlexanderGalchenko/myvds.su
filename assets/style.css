@@ -334,9 +334,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
   opacity: .46;
 }
 .winter .hero-copy { position: relative; z-index: 1; }
+/* Fade into the actual banner background along all four sides. */
+.winter-art,
+.winter-offer:not([hidden])::before {
+  --winter-sides: linear-gradient(to right, transparent 1%, #0002 6%, #0009 15%, #000 29% 71%, #0009 85%, #0002 94%, transparent 99%);
+  --winter-ends: linear-gradient(to bottom, transparent 1%, #0004 3%, #000e 7%, #000 10% 76%, #000c 85%, #0003 95%, transparent 99%);
+  -webkit-mask-image: var(--winter-sides), var(--winter-ends);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--winter-sides), var(--winter-ends);
+  mask-composite: intersect;
+}
 .winter-art {
-  width: 122%; margin-left: -13%; height: auto; pointer-events: none;
-  mask-image: radial-gradient(ellipse 58% 64%, black 65%, transparent 98%);
+  width: 113%; margin-left: -13%; height: auto; pointer-events: none;
 }
 .winter .eyebrow, .winter h1 em, .winter-plan .price strong { color: #ffda87; font-style: normal; }
 .winter .eyebrow span { background: #ffda87; box-shadow: 0 0 12px #fb5; }
@@ -367,7 +376,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 820px) {
   .hero.winter { grid-template-columns: 1fr; padding: 26px 22px 0; }
   .winter h1 { font-size: clamp(32px, 8.9vw, 60px); }
-  .winter-art { width: min(112%, 460px); margin: 4px auto 0; justify-self: center; }
+  .winter-art { width: min(100%, 460px); margin: 4px auto 0; justify-self: center; }
   .winter .hero-actions { margin-top: 20px; }
   .winter-offer:not([hidden]) { display: grid; padding: 20px; gap: 15px; }
   .winter-copy b, .winter-copy span { display: inline; vertical-align: middle; }
@@ -380,7 +389,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   flex: 0 0 118px;
   height: 134px;
   background: url("/assets/winter-2027.webp") center / auto 100% no-repeat;
-  mask-image: radial-gradient(ellipse 66% 63%, black 57%, transparent 98%);
 }
 @media (max-width: 1000px) {
   .winter-offer:not([hidden])::before { display: none; }

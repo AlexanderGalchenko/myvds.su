@@ -49,7 +49,7 @@ $mainRequestUrl = 'https://ikubit.ru/contacts/';
   <meta name="description" content="VDS/VPS и выделенные GPU-серверы с размещением в дата-центре в Ростове-на-Дону по адресу Сарьяна, 83/17.">
   <meta name="theme-color" content="#06101c">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/style.css?v=20261211">
+  <link rel="stylesheet" href="/assets/style.css?v=20261211-edges">
   <script src="/assets/app.js?v=20261211" defer></script>
 </head>
 <body<?= $winter ? ' data-winter-end="' . $end->getTimestamp() . '"' : '' ?>>
